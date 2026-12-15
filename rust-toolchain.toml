@@ -1,4 +1,4 @@
 [toolchain]
-channel = "1.96.0"
+channel = "1.100.1"
 components = ["rustfmt", "llvm-tools-preview", "clippy"]
 targets = ["thumbv7em-none-eabihf", "thumbv8m.main-none-eabi"]
