@@ -3,11 +3,11 @@ import fido2.attestation
 import fido2.ctap2
 import fido2.hid
 import fido2.webauthn
-import IPython
+#import IPython
 
 pin = "1234"
 
-dev = fido2.ctap2.CTAP2(next(fido2.hid.CtapHidDevice.list_devices()))
+dev = fido2.ctap2.Ctap2(next(fido2.hid.CtapHidDevice.list_devices()))
 
 client_pin = fido2.ctap2.ClientPin(dev)
 
@@ -29,6 +29,7 @@ if dev_info.options.get('clientPin', False):
 
 P256 = -7
 Ed25519 = -8
+P384 = -35
 
 # print(dev.reset())
 
@@ -39,7 +40,7 @@ credential_ids = []
 public_keys = []
 
 # for alg in (Ed25519, P256):
-for alg in (P256, Ed25519):
+for alg in (P256, P384, Ed25519):
 # for alg in (Ed25519,):
     print(f"MC for {alg}")
     att = dev.make_credential(
@@ -130,6 +131,6 @@ cm = fido2.ctap2.CredentialManagement(dev, client_pin, pin_token)
 # print(rp0)
 
 # import fido2.webauthn
-cd = fido2.webauthn.PublicKeyCredentialDescriptor("public-key", credential_ids[0])
+cd = fido2.webauthn.PublicKeyCredentialDescriptor(type="public-key", id=credential_ids[0])
 # cd1 = fido2.webauthn.PublicKeyCredentialDescriptor("public-key", credential_ids[1])
 # cm.delete_cred(cd)

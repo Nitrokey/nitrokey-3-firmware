@@ -35,6 +35,13 @@ usbd-ctaphid = "0.5"
 # components
 memory-regions = { path = "components/memory-regions" }
 
+# temp
+cosey =  { git = "https://github.com/AdityaMitra5102/cosey.git", branch = "p384" }
+trussed = { git = "https://github.com/AdityaMitra5102/trussed.git", branch = "p384" }
+trussed-core = { git = "https://github.com/AdityaMitra5102/trussed.git", branch = "p384" }
+ctap-types = { git = "https://github.com/AdityaMitra5102/ctap-types.git", branch = "p384" }
+fido-authenticator =  { git = "https://github.com/AdityaMitra5102/fido-authenticator.git", branch = "p384" }
+
 # unreleased libraries
 p256-cortex-m4  = { git = "https://github.com/ycrypto/p256-cortex-m4.git", rev = "cdb31e12594b4dc1f045b860a885fdc94d96aee2" }
 
